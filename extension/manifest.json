@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "听页 · 网页朗读与摘要",
+  "version": "1.3.2",
+  "minimum_chrome_version": "116",
+  "description": "用语音收听当前网页正文，或先在本机生成摘要再朗读。支持多模态图片解读、图表分析和文字识别。",
+  "icons": { "16": "icon16.png", "48": "icon48.png", "128": "icon128.png" },
+  "permissions": ["activeTab", "scripting", "sidePanel", "nativeMessaging"],
+  "action": { "default_title": "听页 · 读取当前网页" },
+  "background": { "service_worker": "background.js" },
+  "side_panel": { "default_path": "panel.html" }
+}

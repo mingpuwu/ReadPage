@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>听页 · 设备自检</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f5f7f3;color:#143c38;font:16px/1.8 "Segoe UI","Microsoft YaHei",sans-serif}
+.shell{max-width:1040px;margin:auto;padding:24px}
+header{display:flex;align-items:center;gap:12px;padding:0 0 24px}
+header strong{font-size:20px;letter-spacing:2px}header span{font-size:13px;color:#50716b}
+header b{padding:4px 14px;margin-left:auto;font-size:12px;color:#13594e;background:#dceddf;border-radius:20px}
+main{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(240px,1fr);gap:20px;align-items:start}
+article,aside{background:white;border:1px solid #dee7e1;border-radius:18px;padding:28px}
+aside{padding:22px;font-size:14px} h1{font-size:28px;line-height:1.4;margin:0 0 12px}h2{font-size:18px;margin:0 0 8px}
+h3{font-size:15px;margin-bottom:4px}p{margin:0 0 14px}article p{color:#31514b}article p:last-child{margin-bottom:0}
+figure{margin:16px 0}canvas{width:100%;display:block}figcaption{font-size:13px;color:#59776f;margin-top:6px}
+details{padding:12px;background:#eaf4ed;border-radius:12px;margin:16px 0}summary{cursor:pointer;font-weight:600}
+details p{margin:9px 0 0}small{color:#61736f;display:block}code{word-break:break-word}
+@media(max-width:790px){main{grid-template-columns:1fr} .shell{padding:14px}article{padding:20px}h1{font-size:23px}}
+</style></head>
+<body><div class="shell">
+<header><strong>听页</strong><span>本机体验页</span><b>助手已连接</b></header>
+<main>
+<article>
+<h1>三组燃料样品，哪一组点火最快？</h1>
+<p>在温度和压力相同的条件下，我们对三组燃料样品进行了点火测试。点火延迟时间越短，表示样品在这组条件下越快点燃。</p>
+<p>下图比较了三组样品的点火延迟时间。请留意纵轴的单位，以及哪一个样品对应的柱子最短。</p>
+<figure><canvas width="1040" height="566" aria-label="三组样品的点火延迟时间对比图"></canvas><figcaption>图 1　三组样品的点火延迟时间，数据仅用于功能测试。</figcaption></figure>
+<p>结果显示，样品之间的点火延迟存在差异。单个工况下的测试只能说明该条件下的点火表现，无法据此判断燃料在其他工况下的表现。</p>
+<p>以上为听页的演示内容，所有数值均为虚构示例。</p>
+</article>
+<aside>
+<h2>怎样确认安装成功？</h2>
+<h3>1　加载扩展</h3>
+<p>在 Chrome 中打开 <code>chrome://extensions/</code>，开启开发者模式。点击「加载已解压的扩展程序」，选择刚才解压出的 <code>extension</code> 文件夹。</p>
+<h3>2　试听正文和摘要</h3>
+<p>回到本页，点击拼图菜单中的「听页」。点「朗读正文」，应从「在温度和压力相同的条件下」开始。试试暂停、跳转和「总结并朗读」。</p>
+<h3>3　核对读图结果</h3>
+<p>点「AI 读图」，选「分析图表」。检查预览后再提交。云端模式会将图发给所选服务，可能收费。</p>
+<details><summary>展开查看图表答案</summary><p>A 为 12 毫秒，B 为 6 毫秒，C 为 9 毫秒。样品 B 最快，点火延迟时间是 A 的一半。</p></details>
+<small>未发现插件时，请先完成第一步。本页不自动请求模型，也不读取密钥。请保持助手窗口打开。</small>
+</aside></main></div>
+<script>
+const c=document.querySelector('canvas').getContext('2d');
+c.fillStyle='#f2f7f4';c.fillRect(0,0,1040,566);
+c.fillStyle='#163e37';c.font='bold 32px "Microsoft YaHei", sans-serif';c.fillText('点火延迟时间（毫秒）',40,60);
+c.font='24px sans-serif';c.textAlign='right';
+for(let i=0;i<=12;i+=3){
+ const y=468-i*28;
+ c.strokeStyle='#bfcec8';c.lineWidth=1.5;c.beginPath();c.moveTo(95,y);c.lineTo(996,y);c.stroke();
+ c.fillStyle='#345e55';c.fillText(i,76,y+8);
+}
+[12,6,9].forEach((value,i)=>{
+ const x=252+i*290,y=468-value*28;
+ c.fillStyle=['#27776f','#ce5828','#468883'][i];c.fillRect(x-75,y,150,value*28);
+ c.fillStyle='#123f38';c.font='bold 32px sans-serif';c.textAlign='center';c.fillText(value,x,y-12);
+ c.font='27px "Microsoft YaHei",sans-serif';c.fillText('样品 '+['A','B','C'][i],x,522);
+});
+</script></body></html>
