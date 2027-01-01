@@ -23,26 +23,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
+          printf '## ReadPage v%s\n\n**Quick start (Windows)**\n\n1. Download and extract `ReadPage-%s.zip` to a fixed folder.\n2. Double-click `StartHere.cmd` once to register the local helper.\n3. Open `chrome://extensions/`, enable Developer mode, click **Load unpacked**, and select the `extension` folder.\n4. Open an article, click the **听页** toolbar icon, and choose a voice in settings.\n\nLocal voices, on-device summaries, and Chrome built-in vision work without Python or API keys.\n\n**快速开始（Windows）**\n\n1. 下载并完整解压 `ReadPage-%s.zip` 到固定目录。\n2. 双击 `StartHere.cmd` 一次注册本机助手。\n3. 打开 `chrome://extensions/`，开启开发者模式，点击「加载未打包的扩展程序」，选择 `extension` 文件夹。\n4. 打开文章，点击工具栏「听页」图标，在设置中选择声音。\n\n仅使用本机朗读、正文摘要和 Chrome 本机读图时，无需 Python 或 API Key。\n\nSee [README](https://github.com/mingpuwu/ReadPage#readme) for full documentation.\n' "$VERSION" "$VERSION" "$VERSION" > release-notes.md
           gh release create "$GITHUB_REF_NAME" "ReadPage-${VERSION}.zip" \
             --title "ReadPage v${VERSION}" \
-            --notes "## ReadPage v${VERSION}
-
-**Quick start (Windows)**
-
-1. Download and extract \`ReadPage-${VERSION}.zip\` to a fixed folder.
-2. Double-click \`StartHere.cmd\` once to register the local helper.
-3. Open \`chrome://extensions/\`, enable Developer mode, click **Load unpacked**, and select the \`extension\` folder.
-4. Open an article, click the **听页** toolbar icon, and choose a voice in settings.
-
-Local voices, on-device summaries, and Chrome's built-in vision work without Python or API keys.
-
-**快速开始（Windows）**
-
-1. 下载并完整解压 \`ReadPage-${VERSION}.zip\` 到固定目录。
-2. 双击 \`StartHere.cmd\` 一次注册本机助手。
-3. 打开 \`chrome://extensions/\`，开启开发者模式，点击「加载未打包的扩展程序」，选择 \`extension\` 文件夹。
-4. 打开文章，点击工具栏「听页」图标，在设置中选择声音。
-
-仅使用本机朗读、正文摘要和 Chrome 本机读图时，无需 Python 或 API Key。
-
-See [README](https://github.com/${{ github.repository }}#readme) for full documentation."
+            --notes-file release-notes.md
