@@ -1,6 +1,7 @@
 .webvoice-packages/
 .webvoice-native/
 .tmp-shots/
+release/
 __pycache__/
 *.pyc
 node_modules/
